@@ -9,6 +9,7 @@
   "category": "Hosting / Provisioning",
   "color": "#1f6f43",
   "tags": ["ssl", "tls", "certificates", "provisioning", "thesslstore"],
+  "icon": "assets/icon.svg",
   "entryPoint": "Innovayse.Hostpanel.Plugins.TheSslStore.Application.TheSslStoreProvisioningProvider",
   "sdkVersion": "1.0",
   "license": "Proprietary",

@@ -147,4 +147,39 @@ public sealed class PluginManifestTests
         var copied = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "plugin.json"));
         Assert.Equal(RepositoryFiles.ReadManifestText(), copied);
     }
+
+    /// <summary>The icon the manifest names ships beside it and is a plain SVG with a role and a title.</summary>
+    [Fact]
+    public void Manifest_IconIsAPlainSvgInsideThePackage()
+    {
+        using var manifest = RepositoryFiles.ReadManifest();
+        var icon = manifest.RootElement.GetProperty("icon").GetString();
+
+        Assert.Equal("assets/icon.svg", icon);
+        Assert.Matches("^#[0-9a-fA-F]{6}$", manifest.RootElement.GetProperty("color").GetString());
+
+        // XDocument.Load refuses a DTD by default, so an entity cannot pull in anything external.
+        var shipped = Path.Combine(AppContext.BaseDirectory, icon!);
+        Assert.Equal(File.ReadAllText(RepositoryFiles.ProjectFilePath("assets", "icon.svg")), File.ReadAllText(shipped));
+        var root = System.Xml.Linq.XDocument.Load(shipped).Root
+            ?? throw new InvalidOperationException("The icon has no root.");
+        Assert.Equal("svg", root.Name.LocalName);
+        Assert.Equal("http://www.w3.org/2000/svg", root.Name.NamespaceName);
+        Assert.Equal("img", root.Attribute("role")?.Value);
+        Assert.Equal("TheSSLStore", root.Elements().Single(element => element.Name.LocalName == "title").Value);
+
+        string[] forbidden = ["script", "foreignObject", "iframe", "object", "embed", "image", "a", "animate", "set"];
+        foreach (var element in root.DescendantsAndSelf())
+        {
+            Assert.DoesNotContain(element.Name.LocalName, forbidden);
+            foreach (var attribute in element.Attributes().Where(a => a.Name.LocalName != "xmlns"))
+            {
+                Assert.False(
+                    attribute.Name.LocalName.StartsWith("on", StringComparison.OrdinalIgnoreCase),
+                    $"Event handler {attribute.Name.LocalName} is not allowed.");
+                Assert.DoesNotContain("javascript:", attribute.Value, StringComparison.OrdinalIgnoreCase);
+                Assert.DoesNotContain("http", attribute.Value, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+    }
 }
