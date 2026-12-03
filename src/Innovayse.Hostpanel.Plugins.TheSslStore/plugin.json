@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 2,
+  "id": "thesslstore",
+  "name": "TheSSLStore",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "TLS certificates from TheSSLStore's partner API: product and price catalogue, order with a CSR and a domain validation method, validation status and steps, download of the certificate and its chain, reissue, renewal, cancellation with a refund request, and revocation. The partner code is the server's user name and the auth token its API token.",
+  "type": "Provisioning",
+  "category": "Hosting / Provisioning",
+  "color": "#1f6f43",
+  "tags": ["ssl", "tls", "certificates", "provisioning", "thesslstore"],
+  "entryPoint": "Innovayse.Hostpanel.Plugins.TheSslStore.Application.TheSslStoreProvisioningProvider",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-thesslstore#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-thesslstore/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Provisioning",
+  "capabilities": [
+    "certificate",
+    "certificateRevoke"
+  ],
+  "serverModules": [
+    "thesslstore"
+  ],
+  "settings": [
+    {
+      "key": "mode",
+      "label": "Environment",
+      "type": "select",
+      "required": true,
+      "default": "sandbox",
+      "description": "Which TheSSLStore environment every call goes to. The sandbox buys nothing; live buys real certificates and spends the partner balance. The plugin talks to the fixed host of the chosen environment only, whatever host name the server record holds.",
+      "options": [
+        { "value": "sandbox", "label": "Sandbox (no real orders)" },
+        { "value": "live", "label": "Live (real orders)" }
+      ]
+    },
+    {
+      "key": "currency",
+      "label": "Catalogue currency",
+      "type": "text",
+      "required": true,
+      "default": "USD",
+      "description": "The ISO 4217 code of the prices the partner API reports for this partner account, three upper case letters. The API does not name the currency, so it is set here.",
+      "placeholder": "USD"
+    }
+  ]
+}
