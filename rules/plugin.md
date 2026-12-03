@@ -48,4 +48,5 @@ Dependencies point inward only. The entry point is the one Application class all
 
 As in every Innovayse plugin: bump `<Version>` and `version` in `plugin.json`, add a `CHANGELOG.md` section, merge to
 `main` with a green `ci.yml`, push the tag `vX.Y.Z`. The release workflow signs the package in the protected `release`
-environment. The release also needs the brand assets (icon and screenshots), which this repository does not have yet.
+environment. The package holds exactly the plugin assembly, `plugin.json`, `CHANGELOG.md`, `assets/icon.svg` (the icon the
+manifest names) and the `screenshots/` images before signing.

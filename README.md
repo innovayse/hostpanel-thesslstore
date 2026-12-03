@@ -148,8 +148,19 @@ dotnet build -p:NuGetAudit=false
 dotnet test --no-build
 ```
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mockups of this plugin's own Hostpanel settings and order screens. Only generic
+example data is shown.
+
 ## Brand assets
 
-The marketplace needs an official square icon (`src/.../assets/icon.png`) and screenshots (`screenshots/*.webp` with SVG
-sources in `design/`). They are not in this repository yet, so the manifest names no icon and the package workflows fail
-until they are added.
+The plugin icon, the cover and the screenshots show the TheSSLStore logo, unaltered, as TheSSLStore serves it in the
+header of its own site (`https://www.thesslstore.com/content/images/sslstore-powered-by-digicert-logo.svg`). The icon
+is that file with only `role="img"` and a `<title>` added to the root, and the unused `xmlns:xlink` declaration removed
+(the manifest test refuses any attribute value holding a URL). The design sources in `design/` carry its markup, path
+data and colors character for character inside a nested `<svg>` that only sets position and size, and the cover and the
+screenshots are rendered from them at 1600 by 1000. `BrandAssetsTests` pins the path data and the colors. The TheSSLStore
+and DigiCert names and logos belong to their owners and are used here only to identify the service this plugin connects
+to; they are not licensed under this repository's license.
