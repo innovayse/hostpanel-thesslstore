@@ -369,6 +369,8 @@ public sealed class TheSslStoreOrderTests
         var harness = new ProviderHarness().Reply(Status, TheSslStoreSamples.Error()).Reply(NewOrder, TheSslStoreSamples.Error());
         await harness.Provider.OrderAsync(ProviderHarness.Order(), CancellationToken.None);
         harness.Stub.Reply(HttpMethod.Post, ProviderHarness.Path(Status), HttpStatusCode.BadGateway, "bad gateway");
+        // The stub answers queued replies in order and repeats only the last one: read the vendor error first so the next call meets the 502.
+        await harness.Provider.GetStatusAsync(ProviderHarness.On(), CancellationToken.None);
         var error = await Assert.ThrowsAsync<TheSslStoreApiException>(() => harness.Provider.GetStatusAsync(ProviderHarness.On(), CancellationToken.None));
 
         var written = harness.LoggedText() + "\n" + error.Message;
