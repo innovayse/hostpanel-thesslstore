@@ -65,7 +65,7 @@ public sealed class TheSslStoreLifecycleTests
         using var body = JsonDocument.Parse(harness.Stub.Last(HttpMethod.Post, ProviderHarness.Path(Reissue)).Body);
         Assert.Equal(ProviderHarness.OrderId, body.RootElement.GetProperty("TheSSLStoreOrderID").GetString());
         Assert.Equal(ProviderHarness.Csr, body.RootElement.GetProperty("CSR").GetString());
-        Assert.Equal(["example.test", "shop.example.test"], body.RootElement.GetProperty("DNSNames").EnumerateArray().Select(name => name.GetString()).ToArray());
+        Assert.Equal(new string?[] { "example.test", "shop.example.test" }, body.RootElement.GetProperty("DNSNames").EnumerateArray().Select(name => name.GetString()).ToArray());
         Assert.False(body.RootElement.GetProperty("isWildCard").GetBoolean());
         Assert.True(body.RootElement.GetProperty("FileAuthDVIndicator").GetBoolean());
     }
